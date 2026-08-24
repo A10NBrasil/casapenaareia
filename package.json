@@ -1,0 +1,10 @@
+{
+  "name": "casa-pe-na-areia",
+  "version": "1.0.0",
+  "description": "Site de venda - Casa Pé na Areia (Praia do Rio Verde, Trancoso)",
+  "main": "index.js",
+  "scripts": {
+    "build": "mkdir -p dist && cp -r src/public/* dist/ 2>/dev/null || true",
+    "dev": "netlify dev"
+  }
+}

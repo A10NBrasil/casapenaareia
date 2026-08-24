@@ -1,0 +1,5 @@
+{
+  "_comentario": "Lista de contatos autorizados a acessar o site da Casa Pé na Areia. Preencher com nome + celular (DDI+DDD+numero) antes do deploy.",
+  "senhaAdmin": "casapenaareia2026",
+  "clientes": []
+}

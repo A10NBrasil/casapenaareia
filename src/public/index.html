@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+  if (location.pathname.indexOf('/casapenaareia') === 0) {
+    document.write('<base href="/casapenaareia/">');
+  }
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Pé na Areia - Casa Frente Mar à Venda em Trancoso, Bahia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #10201c;
+    --ink-soft: #1c342c;
+    --paper: #faf7f2;
+    --paper-alt: #f1ece2;
+    --gold: #b8965a;
+    --gold-light: #ddc699;
+    --sea: #2f6f66;
+    --text: #1c1c19;
+    --text-muted: #6c6b62;
+    --line: rgba(16,32,28,0.14);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 28px 0;
+    transition: background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  header.solid {
+    background: rgba(250,247,242,0.96);
+    backdrop-filter: blur(6px);
+    padding: 16px 0;
+    border-color: var(--line);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand img { height: 34px; width: 34px; display: block; border-radius: 50%; }
+  .brand-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.35); transition: background 0.4s; }
+  header.solid .brand-divider { background: var(--line); }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    transition: color 0.4s;
+  }
+  header.solid .brand-name { color: var(--ink); }
+
+  nav { display: flex; gap: 36px; }
+  nav a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.3s;
+  }
+  header.solid nav a { color: var(--text-muted); }
+  nav a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero video, .hero .hero-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-fallback {
+    background-image: url('images/IMG-20251024-WA0073.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8,14,12,0.55) 0%, rgba(8,14,12,0.35) 40%, rgba(8,14,12,0.75) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 24px; color: #fff; }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 26px;
+    font-weight: 500;
+  }
+  .hero-content h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 68px;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    margin-bottom: 22px;
+    text-shadow: 0 6px 30px rgba(0,0,0,0.35);
+  }
+  .hero-content h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gold-light);
+  }
+  .hero-content .hero-sub {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 20px;
+  }
+  .hero-content p.hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    color: rgba(255,255,255,0.88);
+  }
+  .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 15px 34px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--sans);
+    font-weight: 500;
+    border: 1px solid currentColor;
+  }
+  .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: transparent; color: var(--gold); }
+  .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.55); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .btn-dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: transparent; color: var(--ink); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 34px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* Stat ticker */
+  .stat-ticker {
+    background: var(--ink);
+    color: rgba(255,255,255,0.9);
+    padding: 22px 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+  .stat-ticker span.item { padding: 0 22px; white-space: nowrap; }
+  .stat-ticker span.item strong { color: var(--gold-light); font-weight: 500; margin-right: 6px; }
+  .stat-ticker span.dot { color: rgba(255,255,255,0.25); }
+
+  /* Sections */
+  .section { max-width: 1180px; margin: 0 auto; padding: 130px 32px; }
+  .section-narrow { max-width: 760px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  h2.headline {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 40px;
+    letter-spacing: -0.3px;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  h2.headline em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .lede { font-size: 17px; color: var(--text-muted); line-height: 1.9; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* Convite (centered editorial) */
+  .convite { background: var(--paper-alt); text-align: center; }
+  .convite .lede { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--ink-soft); line-height: 1.7; }
+
+  /* A Casa - editorial split */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-top: 70px;
+  }
+  .split.reverse { direction: rtl; }
+  .split.reverse > * { direction: ltr; }
+  .split-image { position: relative; overflow: hidden; min-height: 480px; }
+  .split-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0;
+    transform: scale(1.03);
+    transition: transform 8s ease;
+  }
+  .split-image:hover img { transform: scale(1.12); }
+  .split-text { padding: 60px; display: flex; flex-direction: column; justify-content: center; background: var(--paper-alt); }
+  .split-text h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin-bottom: 18px; }
+  .split-text p { color: var(--text-muted); font-size: 15px; line-height: 1.9; margin-bottom: 16px; }
+
+  /* Diferenciais */
+  .diferenciais { background: var(--paper); }
+  .cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; margin-top: 60px; }
+  .card-icon {
+    width: 42px; height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+  .cards-3 h3 { font-family: var(--serif); font-size: 19px; font-weight: 500; margin-bottom: 10px; }
+  .cards-3 p { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+  /* Diptych */
+  .diptych { background: var(--ink); padding: 130px 32px; }
+  .diptych-inner { max-width: 1180px; margin: 0 auto; }
+  .diptych-header { text-align: center; margin-bottom: 60px; }
+  .diptych-header .eyebrow { color: var(--gold-light); }
+  .diptych-header h2 { color: #fff; }
+  .diptych-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .diptych-item { position: relative; aspect-ratio: 3/4; overflow: hidden; }
+  .diptych-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 6s ease; }
+  .diptych-item:hover img { transform: scale(1.1); }
+  .diptych-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 24px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-style: italic;
+  }
+
+  /* Gallery */
+  .gallery { background: var(--paper); }
+  .gallery-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 60px; }
+  .gallery-card { aspect-ratio: 4/3; overflow: hidden; background: var(--line); position: relative; cursor: pointer; }
+  .gallery-card img, .gallery-card video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; pointer-events: none; }
+  .gallery-card:hover img, .gallery-card:hover video { transform: scale(1.06); }
+  .gallery-card-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(16,32,28,0.55); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    pointer-events: none;
+  }
+
+  /* Lightbox */
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(8,12,10,0.95); z-index: 2000; align-items: center; justify-content: center; flex-direction: column; padding: 40px 20px; }
+  .lightbox.active { display: flex; }
+  .lightbox-stage { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 920px; width: 100%; }
+  .lightbox-stage img, .lightbox-stage video { max-width: 100%; max-height: 78vh; display: block; }
+  .lightbox-close { position: absolute; top: 24px; right: 32px; color: #fff; font-size: 32px; background: none; border: none; cursor: pointer; line-height: 1; }
+  .lightbox-prev, .lightbox-next { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; font-size: 20px; cursor: pointer; flex-shrink: 0; transition: background 0.3s; }
+  .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+  .lightbox-counter { color: rgba(255,255,255,0.55); font-size: 12px; margin-top: 16px; letter-spacing: 0.5px; }
+
+  /* Discrição */
+  .discretion { background: var(--ink-soft); color: #fff; text-align: center; }
+  .discretion .eyebrow { color: var(--gold-light); }
+  .discretion h2 { color: #fff; }
+  .discretion .lede { color: rgba(255,255,255,0.75); }
+
+  /* Venda */
+  .venda { background: var(--ink); color: #fff; }
+  .venda .eyebrow { color: var(--gold-light); }
+  .venda h2 { color: #fff; }
+  .venda .lede { color: rgba(255,255,255,0.7); }
+  .price-block {
+    margin-top: 56px;
+    border: 1px solid rgba(184,150,90,0.4);
+    background: rgba(255,255,255,0.03);
+    padding: 52px;
+    text-align: center;
+  }
+  .price-value { font-family: var(--serif); color: var(--gold-light); font-size: 52px; font-weight: 400; margin-bottom: 10px; }
+  .price-caption { font-size: 13px; color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 22px; margin-top: 22px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  /* Ficha técnica / indicadores de investimento */
+  .ficha-tecnica { margin-top: 56px; }
+  .ficha-tecnica h3 { font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: 0.5px; color: var(--gold-light); text-transform: uppercase; margin-bottom: 22px; text-align: center; }
+  .ficha-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12); }
+  .ficha-item { background: var(--ink); padding: 24px 20px; text-align: center; }
+  .ficha-item .v { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 6px; }
+  .ficha-item .k { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .ficha-item .v small { display: block; font-family: var(--sans); font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 3px; letter-spacing: 0.3px; text-transform: none; }
+
+  /* Avisos legais */
+  .legal-note { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 14px; }
+  .legal-note.on-dark { color: rgba(255,255,255,0.45); }
+  .legal-block {
+    max-width: 760px; margin: 0 auto; padding-top: 32px; margin-top: 44px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 11px; line-height: 1.9; color: rgba(255,255,255,0.4); text-align: left;
+  }
+  .legal-block strong { color: rgba(255,255,255,0.6); }
+
+  /* Guia A10N */
+  .guia { background: var(--paper-alt); text-align: center; }
+  .guia img { height: 54px; width: 54px; border-radius: 50%; margin-bottom: 26px; }
+  .guia p { max-width: 560px; margin: 0 auto; color: var(--text-muted); font-size: 15px; line-height: 1.9; }
+  .guia .assinatura { margin-top: 26px; font-family: var(--serif); font-size: 16px; color: var(--ink); }
+  .guia .assinatura small { display: block; font-family: var(--sans); font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.5px; }
+
+  /* CTA final */
+  .cta-block { background: linear-gradient(135deg, var(--ink) 0%, var(--sea) 100%); color: #fff; padding: 110px 24px; text-align: center; }
+  .cta-block h2 { font-family: var(--serif); font-size: 38px; font-weight: 400; margin-bottom: 18px; }
+  .cta-block p { font-size: 15px; margin-bottom: 40px; opacity: 0.85; }
+
+  /* Contato */
+  .contact { background: var(--paper); }
+  .contact-form { max-width: 520px; margin: 60px auto 0; }
+  .form-group { margin-bottom: 22px; }
+  .form-group label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text); margin-bottom: 8px; font-weight: 500; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px; border: 1px solid var(--line); font-family: var(--sans); font-size: 14px; background: #fff; color: var(--text); transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .contact-info { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 13px; text-align: center; color: var(--text-muted); }
+  .contact-info strong { display: block; margin-bottom: 4px; color: var(--text); font-weight: 600; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.55); padding: 50px 24px; text-align: center; font-size: 12px; letter-spacing: 0.4px; }
+  footer p { margin-bottom: 10px; }
+  footer .foot-brand { font-family: var(--serif); color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 14px; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hero-content h1 { font-size: 40px; }
+    .split, .diptych-grid { grid-template-columns: 1fr; }
+    .split-image { min-height: 320px; }
+    .split-text { padding: 44px 28px; }
+    .cards-3 { grid-template-columns: 1fr; gap: 36px; }
+    .gallery-cards { grid-template-columns: 1fr 1fr; }
+    .section { padding: 80px 24px; }
+    h2.headline { font-size: 30px; }
+    .price-value { font-size: 38px; }
+    .price-block { padding: 32px; }
+    .stat-ticker span.item { padding: 0 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="siteHeader">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="images/a10n-logo.png" alt="A10N Investimentos Imobiliários">
+        <span class="brand-divider"></span>
+        <span class="brand-name">Casa Pé na Areia</span>
+      </div>
+      <nav>
+        <a href="#casa">A Casa</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#venda">Condições</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-fallback"></div>
+    <video id="heroVideo" autoplay muted loop playsinline poster="images/IMG-20251024-WA0073.jpg">
+      <source id="heroVideoSource" src="" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Praia do Rio Verde · Trancoso · Bahia</div>
+      <h1>Um Endereço Onde <em>o Mar é Vizinho</em></h1>
+      <div class="hero-sub">Casa Pé na Areia · 20 Metros de Frente Mar</div>
+      <p class="hero-desc">Três suítes, piscina privativa e equipe própria a poucos passos da areia — pronta para receber a vida que você já merece viver todos os dias.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" onclick="document.getElementById('venda').scrollIntoView()">Ver Condições</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('contato').scrollIntoView()">Agendar Visita Reservada</button>
+      </div>
+    </div>
+    <div class="hero-scroll">Role para conhecer ↓</div>
+  </section>
+
+  <!-- Stat ticker -->
+  <div class="stat-ticker">
+    <span class="item"><strong>2.900 m²</strong>Terreno</span><span class="dot">·</span>
+    <span class="item"><strong>20 m</strong>Frente Mar</span><span class="dot">·</span>
+    <span class="item"><strong>3</strong>Suítes</span><span class="dot">·</span>
+    <span class="item"><strong>4</strong>Banheiros</span><span class="dot">·</span>
+    <span class="item"><strong>200 m²</strong>Construídos</span><span class="dot">·</span>
+    <span class="item"><strong>6</strong>Hóspedes</span>
+  </div>
+  <div style="background:var(--ink); text-align:center; padding-bottom:16px;">
+    <span class="legal-note on-dark" style="margin-top:0;">Medidas aproximadas, conforme material recebido — sujeitas a confirmação documental.</span>
+  </div>
+
+  <!-- O Convite -->
+  <section class="section section-narrow convite reveal">
+    <div class="eyebrow">O Convite</div>
+    <p class="lede">Há um tipo de descanso que não se aluga por diária. É o descanso de saber que a casa é sua — que a maré, a varanda e o silêncio da manhã vão estar lá amanhã, e no verão que vem, e no seguinte. A Casa Pé na Areia nasceu para ser esse tipo de posse: não uma estadia, um endereço.</p>
+  </section>
+
+  <!-- A Casa -->
+  <section id="casa">
+    <div class="section" style="padding-bottom:0;">
+      <div class="eyebrow reveal">A Casa</div>
+      <h2 class="headline reveal">Três Suítes, Uma <em>Piscina Privativa</em>, e o Mar ao Alcance dos Pés</h2>
+      <p class="lede reveal" style="max-width:640px;">Três charmosas suítes com camas king size e amplos banheiros — duas no térreo, uma no piso superior com vista para a piscina — recebem até seis pessoas com privacidade real. A sala de estar se abre para uma área externa com piscina privativa, churrasqueira e varanda sombreada, onde os dias se organizam sozinhos.</p>
+    </div>
+    <div class="split reveal">
+      <div class="split-image"><img src="images/IMG-20251024-WA0107.jpg" alt="Casa Pé na Areia — fachada e área de convivência"></div>
+      <div class="split-text">
+        <h3>Pé na Areia, de Verdade</h3>
+        <p>Sem travessia de rua, sem calçadão — a areia começa onde a casa termina. A cerca de 5 minutos de carro do Quadrado Histórico de Trancoso, a propriedade reúne a praia da Praia do Rio Verde com a conveniência de estar perto de tudo.</p>
+        <p>200 m² construídos em um terreno de 2.900 m², com 20 metros de frente mar — espaço para receber sem abrir mão de privacidade.</p>
+      </div>
+    </div>
+    <div class="split reverse reveal">
+      <div class="split-image"><img src="images/IMG-20251024-WA0100.jpg" alt="Sala de estar da Casa Pé na Areia"></div>
+      <div class="split-text">
+        <h3>Áreas Sociais Feitas Para Ficar</h3>
+        <p>Sala de estar e TV integradas à área externa. Piscina privativa, churrasqueira e varanda sombreada compõem um ambiente pensado para casais, famílias ou pequenos grupos — sem pressa, sem roteiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section class="section diferenciais" id="diferenciais">
+    <div class="eyebrow reveal">Feita Para Receber</div>
+    <h2 class="headline reveal">O Conforto Já Vem <em>Pronto</em></h2>
+    <div class="cards-3">
+      <div class="reveal">
+        <div class="card-icon">&#10022;</div>
+        <h3>Equipe Própria</h3>
+        <p>Cozinheira, arrumadeira e ajudante de praia já fazem parte da operação da casa — a estrutura de hospitalidade vem incluída.</p>
+      </div>
+      <div class="reveal">
+        <div class="card-icon">&#9906;</div>
+        <h3>Privacidade Total</h3>
+        <p>Três suítes distribuídas entre térreo e piso superior, cada uma com banheiro amplo — espaço para receber sem abrir mão de intimidade.</p>
+      </div>
+      <div class="reveal">
+        <div class="card-icon">&#8776;</div>
+        <h3>Localização Privilegiada</h3>
+        <p>Pé na areia na Praia do Rio Verde, a cerca de 5 minutos de carro do Quadrado Histórico — o melhor de Trancoso, nas duas direções.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diptico -->
+  <section class="diptych">
+    <div class="diptych-inner">
+      <div class="diptych-header">
+        <div class="eyebrow reveal">Cada Detalhe, Uma Escolha</div>
+        <h2 class="headline reveal">O Acabamento Fala Antes de Você</h2>
+      </div>
+      <div class="diptych-grid reveal">
+        <div class="diptych-item">
+          <img src="images/IMG-20251024-WA0083.jpg" alt="Suíte com cama king size">
+          <div class="diptych-caption">Suítes com cama king size, luz natural e vista para o verde</div>
+        </div>
+        <div class="diptych-item">
+          <img src="images/IMG-20251024-WA0092.jpg" alt="Banheiro em pedra, ao ar livre">
+          <div class="diptych-caption">Banho em pedra, ao ar livre — arquitetura que conversa com o entorno</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section class="gallery section" id="galeria">
+    <div class="eyebrow reveal">Galeria</div>
+    <h2 class="headline reveal">A Casa em <em>Detalhes</em></h2>
+    <p class="lede reveal">Clique em uma foto para ver todas as imagens e o vídeo em tela cheia.</p>
+    <p class="legal-note reveal">Fotos e vídeo meramente ilustrativos — podem não refletir o estado atual do imóvel.</p>
+    <div class="gallery-cards" id="galleryCards"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
+    <div class="lightbox-stage">
+      <button class="lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#8249;</button>
+      <div id="lightboxMedia"></div>
+      <button class="lightbox-next" id="lightboxNext" aria-label="Próxima">&#8250;</button>
+    </div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <!-- Discrição -->
+  <section class="section section-narrow discretion reveal">
+    <div class="eyebrow">Discrição é Parte da Experiência</div>
+    <h2 class="headline">Uma Oportunidade Apresentada <em>Com Reserva</em></h2>
+    <p class="lede">Esta oportunidade é apresentada de forma direta, a um número limitado de interessados qualificados. Visitas são agendadas individualmente, com total confidencialidade sobre a negociação.</p>
+  </section>
+
+  <!-- Venda -->
+  <section class="section venda" id="venda">
+    <div class="eyebrow reveal">Condições de Venda</div>
+    <h2 class="headline reveal">Casa Pronta Para <em>Morar</em></h2>
+    <p class="lede reveal">Frente mar, na Praia do Rio Verde, Trancoso — equipe e estrutura já em operação.</p>
+    <div class="price-block reveal">
+      <div class="price-value">R$ 17.000.000</div>
+      <div class="price-caption">Valor de referência para negociação, sujeito a alteração sem aviso prévio, conforme condições de mercado e de pagamento. Este material tem caráter exclusivamente informativo e não constitui proposta ou oferta vinculante — a negociação está sujeita à disponibilidade do imóvel e à confirmação das partes.</div>
+
+      <div class="ficha-tecnica">
+        <h3>Indicadores Para Investidor</h3>
+        <div class="ficha-table">
+          <div class="ficha-item">
+            <div class="v">R$ 5.862<small>por m² de terreno</small></div>
+            <div class="k">Valor / Terreno</div>
+          </div>
+          <div class="ficha-item">
+            <div class="v">R$ 85.000<small>por m² construído (estimado)</small></div>
+            <div class="k">Valor / Área Construída</div>
+          </div>
+          <div class="ficha-item">
+            <div class="v">R$ 850 mil<small>por metro linear</small></div>
+            <div class="k">Valor / Frente Mar</div>
+          </div>
+        </div>
+        <div class="legal-note on-dark">Indicadores calculados sobre as áreas informadas no material recebido do proprietário (2.900 m² de terreno, ~200 m² construídos, 20 m de frente mar) — valores aproximados, sujeitos a confirmação por matrícula, IPTU e demais documentos oficiais do imóvel.</div>
+      </div>
+
+      <div class="legal-block">
+        <strong>Aviso legal.</strong> As informações desta página têm caráter exclusivamente informativo e publicitário, não constituindo proposta, oferta vinculante ou garantia de disponibilidade. Fotos e vídeos são meramente ilustrativos e podem não refletir o estado atual do imóvel. Áreas, medidas e valores são aproximados, conforme material fornecido pelo proprietário, e estão sujeitos a confirmação por documentação oficial (matrícula, certidões, IPTU) antes da formalização de qualquer negociação. Intermediação: A10N Investimentos Imobiliários — CRECI 25330 (Adalberto Sanches). Ao preencher o formulário de contato, você concorda em ser contatado por telefone, e-mail ou WhatsApp para tratar desta oportunidade, nos termos da Lei nº 13.709/2018 (LGPD); seus dados não serão usados para outra finalidade.
+      </div>
+    </div>
+  </section>
+
+  <!-- Guia A10N -->
+  <section class="section guia reveal">
+    <img src="images/a10n-logo.png" alt="A10N Investimentos Imobiliários">
+    <div class="eyebrow">Conduzido Por</div>
+    <p>A A10N Investimentos Imobiliários apresenta esta oportunidade de forma direta e reservada, acompanhando cada etapa — da primeira visita à assinatura — para quem busca não apenas um imóvel, mas um novo endereço para viver o mar todos os dias.</p>
+    <div class="assinatura">Adalberto Sanches<small>CRECI 25330 · A10N Investimentos Imobiliários</small></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <h2>Viva a Poucos Passos do Mar</h2>
+    <p>Visita técnica · Conversa confidencial</p>
+    <button class="btn btn-gold" onclick="document.getElementById('contato').scrollIntoView()">Solicitar Contato</button>
+  </section>
+
+  <!-- Contato -->
+  <section class="contact section section-narrow" id="contato">
+    <div class="eyebrow reveal">Entre em Contato</div>
+    <h2 class="headline reveal">Agende Sua Visita</h2>
+
+    <form class="contact-form reveal" name="contato" method="POST" netlify>
+      <input type="hidden" name="form-name" value="contato">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" name="nome" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="tel" name="telefone" placeholder="(11) 99999-9999" required>
+      </div>
+      <div class="form-group">
+        <label>Melhor Horário</label>
+        <select name="horario" required>
+          <option value="">Selecione...</option>
+          <option value="09-12">09h - 12h</option>
+          <option value="12-15">12h - 15h</option>
+          <option value="15-18">15h - 18h</option>
+          <option value="18-20">18h - 20h</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea name="mensagem"></textarea>
+      </div>
+      <p class="legal-note" style="text-align:center;">Ao enviar, você concorda em ser contatado por telefone, e-mail ou WhatsApp sobre esta oportunidade (Lei nº 13.709/2018 — LGPD).</p>
+      <button type="submit" class="btn btn-dark" style="width:100%;">Enviar Solicitação</button>
+
+      <div class="contact-info">
+        <strong>Profissional Responsável</strong>
+        Adalberto Sanches — CRECI 25330
+        <br><strong>A10N Investimentos Imobiliários</strong>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="foot-brand">Casa Pé na Areia</div>
+    <p>&copy; 2026 Casa Pé na Areia. Todos os direitos reservados.</p>
+    <p>Oportunidade exclusiva para clientes qualificados · Conduzido por A10N Investimentos Imobiliários</p>
+  </footer>
+
+  <script>
+    // Header sólido ao rolar
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('solid', window.scrollY > 60);
+    });
+
+    // Vídeo do hero (nome de arquivo com acentos/espacos precisa de encode)
+    const heroVideoFile = 'Vídeo do WhatsApp de 2025-10-24 à(s) 12.46.43_a241ad17.mp4';
+    const heroVideoSource = document.getElementById('heroVideoSource');
+    heroVideoSource.src = 'videos/' + encodeURIComponent(heroVideoFile);
+    document.getElementById('heroVideo').load();
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+
+    // Galeria (todas as fotos + vídeo)
+    const media = [
+      { type: 'image', file: 'IMG-20251024-WA0073.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0074.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0075.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0076.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0077.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0078.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0079.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0080.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0081.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0082.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0083.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0084.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0085.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0086.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0087.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0088.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0089.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0090.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0091.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0092.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0093.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0094.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0095.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0096.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0097.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0098.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0099.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0100.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0101.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0102.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0103.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0104.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0105.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0106.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0107.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0108.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0109.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0110.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0111.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0112.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0113.jpg' },
+      { type: 'image', file: 'IMG-20251024-WA0114.jpg' },
+      { type: 'video', file: heroVideoFile },
+    ];
+
+    function mediaUrl(item) {
+      const folder = item.type === 'image' ? 'images' : 'videos';
+      return `${folder}/${encodeURIComponent(item.file)}`;
+    }
+
+    const cardsContainer = document.getElementById('galleryCards');
+    media.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.innerHTML = item.type === 'image'
+        ? `<img src="${mediaUrl(item)}" alt="Casa Pé na Areia - foto ${index + 1}" loading="lazy">`
+        : `<video src="${mediaUrl(item)}" preload="metadata" muted playsinline></video><span class="gallery-card-play">&#9658;</span>`;
+      card.addEventListener('click', () => openLightbox(index));
+      cardsContainer.appendChild(card);
+    });
+
+    let currentIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxMedia = document.getElementById('lightboxMedia');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    function openLightbox(index) {
+      currentIndex = index;
+      renderLightbox();
+      lightbox.classList.add('active');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxMedia.innerHTML = '';
+    }
+    function renderLightbox() {
+      const item = media[currentIndex];
+      lightboxCounter.textContent = `${currentIndex + 1} / ${media.length}`;
+      lightboxMedia.innerHTML = item.type === 'image'
+        ? `<img src="${mediaUrl(item)}" alt="Casa Pé na Areia">`
+        : `<video src="${mediaUrl(item)}" controls autoplay></video>`;
+    }
+    function step(delta) {
+      currentIndex = (currentIndex + delta + media.length) % media.length;
+      renderLightbox();
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => step(-1));
+    document.getElementById('lightboxNext').addEventListener('click', () => step(1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    // Formulário -> WhatsApp
+    document.querySelector('form').addEventListener('submit', function(e) {
+      setTimeout(() => {
+        const nome = document.querySelector('input[name="nome"]').value;
+        const email = document.querySelector('input[name="email"]').value;
+        const telefone = document.querySelector('input[name="telefone"]').value;
+        const horario = document.querySelector('select[name="horario"]').value;
+        const mensagem = document.querySelector('textarea[name="mensagem"]').value;
+        const whatsappMessage = `Olá! Meu nome é ${nome}.\n\nTenho interesse em conhecer mais sobre a Casa Pé na Areia, em Trancoso.\n\nEmail: ${email}\nTelefone: ${telefone}\nMelhor horário: ${horario}\n\n${mensagem ? 'Mensagem: ' + mensagem : ''}`;
+        window.open(`https://wa.me/5511941814004?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+      }, 500);
+    });
+  </script>
+</body>
+</html>
